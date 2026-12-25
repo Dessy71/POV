@@ -4,7 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>W’ano akyea — A POV Narration</title>
-<meta name="description" content="A personal story of bullying, laughter, homecoming, and the decision nobody tells you you will make.">
+<meta property="og:title" content="W’ano akyia — A POV Narration" />
+<meta property="og:description" content="A personal story of bullying, betrayal and the dorm that taught me where home lives. Read it slowly." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="W’ano akyia" />
+<meta name="twitter:card" content="summary_large_image" />
+
 <style>
   :root{
     --paper:#f7f1e6;
@@ -238,6 +243,22 @@
     font-size:.82rem;
     color:var(--ink-faint);
     line-height:1.65;
+  }
+   /* small, quiet, unobtrusive — always there, never announces itself */
+  #soundTrackBtn{
+    position:fixed; right:.9rem; bottom:.9rem; z-index:60;
+    width:2.1rem; height:2.1rem; border-radius:50%;
+    background:rgba(10,51,53,.82); color:#e0b34f;
+    border:1px solid rgba(224,179,79,.35);
+    font-size:.6rem; line-height:1; cursor:pointer;
+    box-shadow:0 6px 20px rgba(0,0,0,.28);
+    opacity:.5; transition:opacity .2s ease, transform .15s ease, background .2s ease, color .2s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #soundTrackBtn:hover, #soundTrackBtn:focus-visible{ opacity:1; transform:scale(1.08); }
+  #soundTrackBtn:focus-visible{ outline:2px solid #e0b34f; outline-offset:2px; }
+  #soundTrackBtn[aria-pressed="true"]{
+    background:#e0b34f; color:#0a3335; border-color:#e0b34f; opacity:1;
   }
 
   /* ---------- coda ---------- */
@@ -678,7 +699,59 @@
   <div>A narration told from a personal perspective</div>
   <div style="margin-top:.5rem"><span>✦</span></div>
 </footer>
+<audio id="track" src="TBBTS.mp3" preload="auto" loop></audio>
+<button id="soundTrackBtn" aria-pressed="false" aria-label="Play music" type="button">▶</button>
+<script>
+  (function(){
+    var track = document.getElementById('track');
+    var btn = document.getElementById('soundTrackBtn');
+    var fired = false;
 
+    function setState(on){
+      if (on){
+        track.volume = 0.5;
+        var p = track.play();
+        if (p && p.catch) p.catch(function(){});
+        btn.textContent = '❚❚';
+        btn.setAttribute('aria-pressed','true');
+        btn.setAttribute('aria-label','Pause music');
+      } else {
+        track.pause();
+        btn.textContent = '▶';
+        btn.setAttribute('aria-pressed','false');
+        btn.setAttribute('aria-label','Play music');
+      }
+    }
+    function start(){
+      if (fired) return;
+      fired = true;
+      setState(true);
+    }
+
+    // first tap anywhere (but not on the button), any key, or the page starting to scroll plays the soundtrack
+    document.addEventListener('pointerdown', function(e){
+      if (e.target.closest('#soundTrackBtn')) return;
+      start();
+    }, {passive:true});
+    document.addEventListener('keydown', start, {passive:true});
+    window.addEventListener('scroll', function(){
+      if (window.scrollY > 2) start();
+    }, {passive:true});
+
+    btn.addEventListener('click', function(){
+      setState(btn.getAttribute('aria-pressed') !== 'true');
+    });
+
+    // honest, quiet attempt at autoplay where browsers allow it
+    try {
+      track.play().then(function(){
+        btn.textContent = '❚❚';
+        btn.setAttribute('aria-pressed','true');
+        btn.setAttribute('aria-label','Pause music');
+      }).catch(function(){});
+    } catch(e) {}
+  })();
+</script>
 <script>
   /* scroll progress */
   const bar = document.getElementById('progress');
