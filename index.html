@@ -700,56 +700,111 @@
   <div style="margin-top:.5rem"><span>✦</span></div>
 </footer>
 <audio id="track" src="TBBTS.mp3" preload="auto" loop></audio>
-<button id="soundTrackBtn" aria-pressed="false" aria-label="Play music" type="button">▶</button>
+<button id="soundTrackBtn" aria-pressed="false" aria-label="Play music" title="Play music" type="button">▶</button>
 <script>
   (function(){
     var track = document.getElementById('track');
     var btn = document.getElementById('soundTrackBtn');
-    var fired = false;
+    if (!track || !btn) return;
 
-    function setState(on){
-      if (on){
-        track.volume = 0.5;
-        var p = track.play();
-        if (p && p.catch) p.catch(function(){});
-        btn.textContent = '❚❚';
-        btn.setAttribute('aria-pressed','true');
-        btn.setAttribute('aria-label','Pause music');
+    track.volume = 0.5;
+
+    // Auto-start stays armed until the reader takes control with the
+    // button. Crucially, a *rejected* play() must not disarm it: scrolling
+    // (e.g. with a mouse wheel) grants a page no "user activation", so
+    // browsers reject play() called from a scroll handler — the next
+    // genuine tap/click/keypress has to be allowed to try again.
+    var autoStart = true;
+    var playPending = false;
+    var loadFailed = false;
+    var lastScrollTry = 0;
+
+    // The button always reflects what the track is actually doing,
+    // never what we merely asked it to do.
+    function render(){
+      var playing = !track.paused && !track.ended;
+      btn.textContent = playing ? '❚❚' : '▶';
+      btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      btn.setAttribute('aria-label',
+        loadFailed && !playing ? 'Music failed to load. Activate to retry' :
+        playing ? 'Pause music' : 'Play music');
+      btn.title = btn.getAttribute('aria-label');
+    }
+
+    function tryPlay(){
+      if (playPending || !track.paused){ render(); return; }
+      if (track.error) track.load(); // retry a failed fetch/decode
+      playPending = true;
+      var p;
+      try { p = track.play(); }
+      catch (e) { playPending = false; render(); return; }
+      if (p && p.then){
+        p.then(function(){
+          playPending = false;
+          render();
+        }).catch(function(){
+          // Rejected — autoplay policy, an interrupting pause(), or a
+          // bad source. Stay silent, keep the button honest, and (for
+          // auto-start) stay armed so a later real gesture can retry.
+          playPending = false;
+          render();
+        });
       } else {
-        track.pause();
-        btn.textContent = '▶';
-        btn.setAttribute('aria-pressed','false');
-        btn.setAttribute('aria-label','Play music');
+        playPending = false;
+        render();
       }
     }
-    function start(){
-      if (fired) return;
-      fired = true;
-      setState(true);
+
+    function gestureStart(){
+      if (autoStart) tryPlay();
     }
 
-    // first tap anywhere (but not on the button), any key, or the page starting to scroll plays the soundtrack
+    // First tap/click/keypress starts the soundtrack. Scrolling tries
+    // too, throttled — where the browser refuses (no user activation),
+    // nothing latches and nothing pretends to be playing.
     document.addEventListener('pointerdown', function(e){
-      if (e.target.closest('#soundTrackBtn')) return;
-      start();
+      if (e.target && e.target.closest && e.target.closest('#soundTrackBtn')) return;
+      gestureStart();
     }, {passive:true});
-    document.addEventListener('keydown', start, {passive:true});
+    document.addEventListener('keydown', gestureStart, {passive:true});
     window.addEventListener('scroll', function(){
-      if (window.scrollY > 2) start();
+      if (window.scrollY <= 2) return;
+      var now = Date.now();
+      if (now - lastScrollTry < 1000) return;
+      lastScrollTry = now;
+      gestureStart();
     }, {passive:true});
 
     btn.addEventListener('click', function(){
-      setState(btn.getAttribute('aria-pressed') !== 'true');
+      autoStart = false; // the reader is in control now; scrolling must not restart it
+      if (playPending || !track.paused){
+        track.pause(); // also aborts a play() that is still loading
+      } else {
+        tryPlay();
+      }
+      render();
     });
 
-    // honest, quiet attempt at autoplay where browsers allow it
-    try {
-      track.play().then(function(){
-        btn.textContent = '❚❚';
-        btn.setAttribute('aria-pressed','true');
-        btn.setAttribute('aria-label','Pause music');
-      }).catch(function(){});
-    } catch(e) {}
+    // Keep the button in sync with reality, whatever causes the change
+    // (our handlers, browser/media controls, a failed load, ...).
+    track.addEventListener('play', render);
+    track.addEventListener('playing', render);
+    track.addEventListener('pause', render);
+    track.addEventListener('ended', render);
+    track.addEventListener('error', function(){
+      loadFailed = true;
+      render();
+    });
+    track.addEventListener('canplay', function(){
+      loadFailed = false;
+      render();
+    });
+
+    render();
+
+    // Quiet attempt at autoplay where browsers allow it. If it is
+    // rejected, nothing above has pretended otherwise.
+    tryPlay();
   })();
 </script>
 <script>
