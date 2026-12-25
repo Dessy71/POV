@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>W’ano akyea — A POV Narration</title>
+<meta name="description" content="A personal story of bullying, laughter, homecoming, and the decision nobody tells you you will make.">
+<style>
+  :root{
+    --paper:#f7f1e6;
+    --paper-deep:#efe6d4;
+    --ink:#262017;
+    --ink-soft:#4a4034;
+    --ink-faint:#6f6355;
+    --gold:#b57f1f;
+    --gold-bright:#e0b34f;
+    --teal:#114b4d;
+    --teal-deep:#0a3335;
+    --terracotta:#b0502a;
+    --line:#ddd2bc;
+    --serif:'Iowan Old Style','Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--serif);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- progress bar ---------- */
+  #progress{
+    position:fixed;top:0;left:0;height:3px;width:0%;
+    background:linear-gradient(90deg,var(--gold),var(--terracotta));
+    z-index:100;transition:width .12s linear;
+  }
+
+  /* ---------- hero ---------- */
+  header.hero{
+    position:relative;
+    min-height:92vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:6rem 1.5rem;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(224,179,79,.22), transparent 55%),
+      radial-gradient(ellipse at 50% 120%, rgba(176,80,42,.28), transparent 60%),
+      linear-gradient(180deg,var(--teal-deep) 0%,var(--teal) 55%,#0c3a3c 100%);
+    overflow:hidden;
+  }
+  header.hero::before{
+    content:"";
+    position:absolute;inset:0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(224,179,79,.07) 0 1px, transparent 1px 26px),
+      repeating-linear-gradient(-45deg, rgba(224,179,79,.07) 0 1px, transparent 1px 26px);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;max-width:820px;z-index:1}
+  .hero-eyebrow{
+    font-family:var(--sans);
+    font-size:.68rem;
+    letter-spacing:.34em;
+    text-transform:uppercase;
+    color:var(--gold-bright);
+    margin-bottom:1.6rem;
+  }
+  .hero-title{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:clamp(3rem,9vw,5.6rem);
+    line-height:1.02;
+    color:#f8f3e6;
+    letter-spacing:.01em;
+  }
+  .hero-title .accent{
+    color:var(--gold-bright);
+    font-style:italic;
+  }
+  .hero-sub{
+    margin:1.7rem auto 0;
+    max-width:560px;
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:clamp(1.05rem,2.2vw,1.3rem);
+    color:#e8ddc6;
+    line-height:1.55;
+  }
+  .hero-meta{
+    margin-top:2.6rem;
+    display:flex;
+    gap:1.4rem;
+    justify-content:center;
+    flex-wrap:wrap;
+    font-family:var(--sans);
+    font-size:.72rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:#cbbd9b;
+  }
+  .hero-meta span{display:flex;align-items:center;gap:.6rem}
+  .hero-meta i{font-style:normal;color:var(--gold-bright)}
+  .scroll-cue{
+    position:absolute;bottom:2.2rem;left:50%;transform:translateX(-50%);
+    font-family:var(--sans);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;
+    color:#a99a76;display:flex;flex-direction:column;align-items:center;gap:.55rem;
+  }
+  .scroll-cue::after{
+    content:"";width:1px;height:44px;
+    background:linear-gradient(180deg,var(--gold-bright),transparent);
+    animation:cue 2.2s ease-in-out infinite;
+  }
+  @keyframes cue{0%,100%{opacity:.4;transform:scaleY(.7)}50%{opacity:1;transform:scaleY(1)}}
+
+  /* ---------- article ---------- */
+  main{max-width:760px;margin:0 auto;padding:0 clamp(1.25rem,5vw,2.5rem)}
+  .article-start{
+    font-family:var(--sans);
+    font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--gold);text-align:center;
+    padding:3rem 0 1.6rem;
+  }
+  .article-start::before,.article-start::after{
+    content:"";display:block;height:1px;width:64px;background:var(--line);margin:0 auto 1.4rem;
+  }
+  .article-start::after{margin:1.4rem auto 0}
+
+  .section{
+    padding:2.2rem 0 1.2rem;
+    position:relative;
+  }
+  .section-label{
+    display:flex;align-items:center;gap:.9rem;
+    font-family:var(--sans);
+    font-size:.62rem;font-weight:600;
+    letter-spacing:.32em;text-transform:uppercase;
+    color:var(--teal);
+    margin-bottom:1.5rem;
+  }
+  .section-label .num{
+    font-family:var(--serif);font-size:1.5rem;font-weight:400;
+    color:var(--gold);letter-spacing:0;text-transform:none;
+    font-style:italic;
+  }
+  .section-label .rule{flex:1;height:1px;background:var(--line)}
+
+  .verse p{
+    margin-bottom:1.5rem;
+    font-size:1.12rem;
+    line-height:1.95;
+    color:var(--ink);
+  }
+  .verse .line{
+    display:block;
+    margin-bottom:.15rem;
+  }
+  .drop{
+    float:left;
+    font-size:4.6rem;
+    line-height:.82;
+    padding:.42rem .8rem 0 0;
+    color:var(--terracotta);
+    font-family:var(--serif);
+    font-weight:400;
+  }
+
+  .tag-twi{
+    color:var(--terracotta);
+    font-style:italic;
+    letter-spacing:.01em;
+  }
+  .tag-tag{
+    display:inline-block;
+    font-family:var(--sans);
+    font-size:.6rem;
+    font-weight:600;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--teal);
+    background:rgba(17,75,77,.09);
+    border:1px solid rgba(17,75,77,.22);
+    padding:.28em .65em;
+    border-radius:999px;
+    vertical-align:middle;
+    margin-left:.55em;
+    transform:translateY(-.2em);
+  }
+
+  blockquote.epigraph{
+    margin:2.6rem 0;
+    padding:2.2rem 1.6rem;
+    text-align:center;
+    background:linear-gradient(180deg,rgba(224,179,79,.12),rgba(176,80,42,.08));
+    border:1px solid var(--line);
+    border-radius:6px;
+    position:relative;
+  }
+  blockquote.epigraph::before{
+    content:"“";
+    position:absolute;top:-8px;left:50%;transform:translateX(-50%);
+    font-family:var(--serif);font-size:3.4rem;line-height:1;
+    color:var(--gold);text-shadow:0 1px 0 var(--paper);
+    background:linear-gradient(180deg,var(--paper) 45%,transparent);
+    padding:0 1rem;
+  }
+  blockquote.epigraph .q{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:clamp(1.35rem,3.4vw,1.8rem);
+    line-height:1.45;
+    color:var(--teal-deep);
+    margin:.4rem 0 1rem;
+  }
+  blockquote.epigraph .src{
+    font-family:var(--sans);
+    font-size:.64rem;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:var(--terracotta);
+  }
+
+  .divider{
+    display:flex;align-items:center;gap:1.1rem;
+    margin:2.6rem 0;color:var(--gold);
+  }
+  .divider::before,.divider::after{
+    content:"";flex:1;height:1px;background:var(--line);
+  }
+  .divider i{font-style:normal;font-size:.85rem;letter-spacing:.35em}
+
+  .note-small{
+    font-family:var(--sans);
+    font-size:.82rem;
+    color:var(--ink-faint);
+    line-height:1.65;
+  }
+
+  /* ---------- coda ---------- */
+  .coda{
+    margin-top:1rem;
+    padding:2.6rem 1.8rem 2.2rem;
+    background:var(--teal-deep);
+    color:#e8ddc6;
+    border-radius:12px;
+    text-align:center;
+  }
+  .coda h3{
+    font-family:var(--sans);font-weight:600;font-size:.66rem;
+    letter-spacing:.3em;text-transform:uppercase;
+    color:var(--gold-bright);margin-bottom:1.3rem;
+  }
+  .coda p{
+    font-family:var(--serif);font-style:italic;
+    font-size:1.06rem;line-height:1.75;
+    color:#ecdfc4;max-width:560px;margin:0 auto 1.1rem;
+  }
+  .coda .support{
+    font-family:var(--sans);font-style:normal;font-size:.8rem;line-height:1.65;
+    color:#b8ab8d;border-top:1px solid rgba(224,179,79,.22);
+    padding-top:1.3rem;margin-top:1.2rem;max-width:560px;
+  }
+  .coda .support b{color:#e8ddc6;font-weight:600}
+
+  footer{
+    text-align:center;
+    padding:2.4rem 1.5rem 3.4rem;
+    font-family:var(--sans);font-size:.66rem;
+    letter-spacing:.24em;text-transform:uppercase;
+    color:var(--ink-faint);
+    border-top:1px solid var(--line);
+    margin-top:4rem;
+  }
+  footer span{color:var(--gold)}
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .scroll-cue::after{animation:none}
+    html{scroll-behavior:auto}
+  }
+
+  @media (max-width:600px){
+    .verse p{font-size:1.02rem;line-height:1.92}
+    .drop{font-size:3.6rem;padding:.3rem .6rem 0 0}
+    header.hero{min-height:84vh;padding:5rem 1.3rem}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">A Personal Narration · POV</div>
+    <h1 class="hero-title">W’ano <span class="accent">akyea</span></h1>
+    <p class="hero-sub">A story about a mouth people mock, a nose they won’t stop measuring,<br>
+    a teacher who used to feed my nightmares, and the dorm that taught me where home lives.</p>
+    <div class="hero-meta">
+      <span><i>✦</i> One voice</span>
+      <span><i>✦</i> Five surgeries</span>
+      <span><i>✦</i> One decision</span>
+    </div>
+  </div>
+  <div class="scroll-cue">Read slowly</div>
+</header>
+
+<main>
+  <div class="article-start">“An intimate chapter of my life, told through narration.”</div>
+
+  <!-- ============ I ============ -->
+  <section class="section reveal" id="i">
+    <div class="section-label"><span class="num">I</span><span>The insult with a schedule</span><span class="rule"></span></div>
+    <div class="verse">
+      <p><span class="drop">“</span>W’ano akyea” to wit, <em>your disfigured mouth</em>.</p>
+      <p class="line">Heard this almost every two market days.</p>
+      <p>Not once. Not on a bad day. Every two market days! <br>
+      The insult did not arrive like an attack.<br>
+      It arrived like a <em>fact</em>.</p>
+      <p class="line">That is the cruel part.</p>
+      <p>It is not an insult the way a thrown sandal is an insult.<br>
+      It slips in sideways, wrapped in laughter,<br>
+      between two friends, just loud enough for you to catch.</p>
+      <p class="line">And you carry it home.</p>
+      <p>Like a weekly bill. Like a rent you are never meant to explain.<br>
+      Until you are grown enough to understand what it actually is:<br>
+      a sentence that does not deny you, it <em>defines</em> you.</p>
+    </div>
+  </section>
+
+  <!-- ============ epigraph Wilde ============ -->
+  <blockquote class="epigraph reveal">
+    <div class="q">“Be yourself; everyone else is already taken.”</div>
+    <div class="src">Oscar Wilde</div>
+  </blockquote>
+
+  <!-- ============ II ============ -->
+  <section class="section reveal" id="ii">
+    <div class="section-label"><span class="num">II</span><span>The miracle in the bottle</span><span class="rule"></span></div>
+    <div class="verse">
+      <p>Had suicidal thoughts even as a primary school kid.</p>
+      <p>And in that low place, I did small things.<br>
+      One of them: a bottle of water, set on our TV set.</p>
+      <p>Rev. Obinim and Opambour claimed miracles will happen if I drink it.<br>
+      I would be waiting for the miracle the way another kid waits for a goal to go in, 
+      with hope scrunched up small inside my chest.</p>
+      <p>The miracle never came. Of course it never came.<span style="font-size:1.25em"> </span></p>
+      <p>I want to be clear about something.<br>
+      This is not a story about weakness. It is a story about a child<br>
+      who was <em>badly <strong>bullied</strong></em> and who found, among the cracks of a good life,<br>
+      the most childlike way to wish away the worst of it.</p>
+      <p class="line">I had a bottle of water and a hope that drank bravely.</p>
+      <p>And my miracle never arrived.<br>
+      Like most miracles: the waiting was the worst of it.</p>
+    </div>
+  </section>
+
+  <!-- ============ III ============ -->
+  <section class="section reveal" id="iii">
+    <div class="section-label"><span class="num">III</span><span>The opener</span><span class="rule"></span></div>
+    <div class="verse">
+      <p>My favourite teacher in primary, <strong>Sir Emma</strong> nicknamed me <strong>Opener</strong>.</p>
+      <p>As in the opener they use to open bottles.<br>
+      His reason, then, was because I liked talking.</p>
+      <p>Growing up, I learned that in Ghana, every talkative<br>
+      is called a <em>parrot</em>, an <span class="tag-twi">akasa noma</span>.</p>
+      <p>Why was mine different?</p>
+      <p>At the time, I thought it was a blessing.<br>
+      I thought: <em>a nickname of a tool, not a bird. A nickname of usefulness, not pests.</em></p>
+      <p>But I grew up to understand, and to live inside, the other motives.<br>
+      The teacher’s favourite nickname was actually a diagnosis dressed as a compliment.</p>
+      <p class="line">The same teacher? The same week.</p>
+      <p>He knocked me, the kind of knock that doesn’t leave a bruise the way<br>
+      it leaves a seal and blood oozed from my nose until the whole class paused.</p>
+      <p>I was in class 1 at the time.</p>
+      <p>PSA: I have an eidetic memory.<br>
+      The room, the date, the sounds, the smell of the corridor, the way the teacher<br>
+      smiled after the truth of what he had done.</p>
+      <p>My dad got him arrested. He spent a week in cells.<br>
+      It took some elders in our community to beg my doctor on his behalf for his release.</p>
+      <p class="line">That is the kind of mercy a child in class 1 can witness.</p>
+    </div>
+  </section>
+
+  <!-- ============ epigraph Shakespeare ============ -->
+  <blockquote class="epigraph reveal">
+    <div class="q">“To thine own self be true.”</div>
+    <div class="src">Shakespeare · Hamlet</div>
+  </blockquote>
+
+  <!-- ============ IV ============ -->
+  <section class="section reveal" id="iv">
+    <div class="section-label"><span class="num">IV</span><span>The friend who betrayed me</span><span class="rule"></span></div>
+    <div class="verse">
+      <p>My very best friend, <strong>Courage Donkor</strong>, at the time said the very same words<br>
+      when we had an argument, <em>W’ano a akyea</em></p>
+      <p>Till date, I have never healed.</p>
+      <p>Not only was I insulted. I was <em>betrayed</em>.</p>
+      <p>Someone I thought would, one day, stand up for me<br>
+      when I am being emotionally bullied, turned to be the one saying it to my face.</p>
+      <p>I could have forgiven him should he have said it in my absence,<br>
+      like most cowards do.</p>
+      <p class="line">In my presence was a reality check.</p>
+      <p>And my memory, the eidetic kind, will not let me blink that memory away.</p>
+      <p>That is why the scars do not go shallow.</p>
+      <p>They go deep, because they<em> felt</em> what they never had to feel.</p>
+    </div>
+  </section>
+
+  <!-- ============ V ============ -->
+  <section class="section reveal" id="v">
+    <div class="section-label"><span class="num">V</span><span>The indirect disrespecters</span><span class="rule"></span></div>
+    <div class="verse">
+      <p><span class="tag-twi">Nipa abrɛ pɛn ooo.</span></p>
+      <p>Oftentimes people will disrespect me <em>indirectly</em> and I know, for a fact,<br>
+      that is because I have a non-uniform nose structure.</p>
+      <p>Some will go to the extent of <em>warning</em> me when I try to flirt with them.</p>
+      <p>“If you think you have a chance of us dating, forget it. You must be joking”<br>
+      oh sister. <span class="tag-twi">Wonso wonbroso ahe biaa nso oo.</span></p>
+      <p>At least those people let you know their minds.<br>
+      The losers? They don’t even regard you to give you a reply.</p>
+      <p>Ironically, most people who have been super nice to me<br>
+      are always the top 1% of fine people.</p>
+      <p>And people I wouldn’t have imagined <br>
+      not in my wildest of imaginations<br>
+      thought they would be genuinely kind to me.</p>
+      <p>Such is life.</p>
+      <p>People who have in abundance, don’t care to share.<br>
+      Those with little scuffle.</p>
+    </div>
+  </section>
+
+  <!-- ============ epigraph Maya Angelou ============ -->
+  <blockquote class="epigraph reveal">
+    <div class="q">“When people show you who they are, believe them.”</div>
+    <div class="src">Maya Angelou</div>
+  </blockquote>
+
+  <!-- ============ VI ============ -->
+  <section class="section reveal" id="vi">
+    <div class="section-label"><span class="num">VI</span><span>Priscilla</span><span class="rule"></span></div>
+    <div class="verse">
+      <p>I remember, unfortunately, eavesdropping on a lady’s time conversation during JHS, 
+      where I was used to “laugh” at a lady called <strong>Priscilla</strong>.</p>
+      <p>Her words: <span class="tag-twi">“apuuu, over my dead body. Me de no ɛyɛ dɛn?”</span></p>
+      <p>For some reason, for some unknown reason I can’t name, I was used to tease her.</p>
+      <p>I just can’t remember why it was so.<br>
+      Was it because she was the best female student in maths —<br>
+      like I was for the males and many other subjects?</p>
+      <p>Well, we later became really close<br>
+      and she saw a whole different side of me.</p>
+      <p>My eidetic memory couldn’t forgive her<br>
+      so I <em>reminded</em> her.</p>
+      <p>Shocking thing?</p>
+      <p>It didn’t change when I got to SHS.</p>
+      <p>You will try to join a boys’ boys conversation,<br>
+      or share a joke,<br>
+      and you’ll be remembered: <span class="tag-twi">“w’ano akyea.”</span></p>
+      <p>Classmates, especially.</p>
+    </div>
+  </section>
+
+  <!-- ============ VII ============ -->
+  <section class="section reveal" id="vii">
+    <div class="section-label"><span class="num">VII</span><span>The dorm, the hope</span><span class="rule"></span></div>
+    <div class="verse">
+      <p>More reason I found closure in Kizito house —<br>
+      or my dorm, than in the class.</p>
+      <p><strong>Kandjo</strong>, <strong>Dody</strong>, and <strong>Champion Robert</strong><br>
+      would spare no time in gesturing to you<br>
+      how your ano has <em>kyia</em>.</p>
+      <p>I just had to fake a smile and move on like nothing happened.</p>
+      <p class="line">You’re not allowed to tease or comment on something</p>
+      <p class="line">cuz you have a ticking Hiroshima bomb</p>
+      <p class="line">hovering around your head.</p>
+      <p>Then there was <strong>Stingo</strong>, the only one who gave me hope in my class.</p>
+      <p>No wonder we will always spend the first evening of school resumption<br>
+      over a big bowl of chocolate drink and the big bread he buys from Nkawkaw<br>
+      on his way from Kade, Akwatia.</p>
+      <p>He always used to get to campus after 9pm, claiming he’s from a far place.<br>
+      Not knowing <em>opana</em> arrives at Nkawkaw early —<br>
+      but goes about to do his rounds before coming to campus.</p>
+      <p>He would come straight to my bed<br>
+      and then we perform our usual rituals.<br>
+      Discussing about almost everything.</p>
+      <p class="line">A real one.</p>
+      <p class="line">And he holds a special place in my heart </p>
+    </div>
+  </section>
+
+  <!-- ============ VIII ============ -->
+  <section class="section reveal" id="viii">
+    <div class="section-label"><span class="num">VIII</span><span>A home</span><span class="rule"></span></div>
+    <div class="verse">
+      <p>My dorm mates.</p>
+      <p>From my bedmate <strong>Torchee </strong>(Mike), to my side bedmate <strong>Adroit</strong> (Richmond) <br>
+      and <strong>Afuom nipa</strong> (Ampate) who later became co-prefects of the house <br>
+      and me as their chief Potter <br>
+      <em>Real gees.</em></p>
+      <p>You guys don’t know how much of a therapy<br>
+      you were then.</p>
+      <p>Coming back from that toxic class<br>
+      to the dorm to meet you guys. The laughter and the tease,<br><em>with no restrictions</em>.</p>
+      <p>There are some people you meet in your life<br>
+      and you go like yeahh, <br>
+      <em>this sh!t is for life</em>.</p>
+      <p>I got lucky to spend my last days on campus<br>
+      with the classmates of Adroit and Afuom.</p>
+      <p class="line">If there is ever a button to push</p>
+      <p class="line">to go back in time to enjoy a moment.</p>
+      <p class="line">It will definitely be that one month of my life.</p>
+      <p>Pure nostalgia and vibes. No blood bath.<br>
+      When it was time to get serious, they pulled everyone in.<br>
+      When it was time to fool, my oh my.</p>
+    </div>
+  </section>
+
+  <!-- ============ epigraph Gandhi ============ -->
+  <blockquote class="epigraph reveal">
+    <div class="q">“The best way to find yourself is to lose yourself in the service of others.”</div>
+    <div class="src">Mahatma Gandhi</div>
+  </blockquote>
+
+  <!-- ============ divider ============ -->
+  <div class="divider reveal"><i>✦ ✦ ✦</i></div>
+
+  <!-- ============ IX ============ -->
+  <section class="section reveal" id="ix">
+    <div class="section-label"><span class="num">IX</span><span>The paradox that refuses to sit still</span><span class="rule"></span></div>
+    <div class="verse">
+      <p>You know sometimes I ask myself,<br>
+      <em>why do people seem to want to demean others just to feel good?</em></p>
+      <p>It’s made me very sensitive to insults.<br>
+      I don’t take it lightly when a conversation is taking such a path.</p>
+      <p>There are ways to let someone know you don’t like what they’re doing.<br>
+      You can even insult someone <em>intellectually</em>,<br>
+      and they begin to laugh after decoding it.</p>
+      <p class="line">But using a defect on someone, </p>
+      <p class="line">caused by no fault or control of his, </p>
+      <p class="line">is very paradoxical.</p>
+      <p>Since most of us are Christ followers<br>
+      and seem to know the <em>“love your neighbour as yourself”</em>.</p>
+      <p>Or that only comes into context when you’re in need of something?</p>
+    </div>
+  </section>
+
+  <!-- ============ epigraph 1 Cor ============ -->
+  <blockquote class="epigraph reveal">
+    <div class="q">“Love is patient, love is kind.<br>
+    It does not envy, it does not boast, it is not proud…”</div>
+    <div class="src">1 Corinthians 13:4</div>
+  </blockquote>
+
+  <!-- ============ X ============ -->
+  <section class="section reveal" id="x">
+    <div class="section-label"><span class="num">X</span><span>Two kinds of pain</span><span class="rule"></span></div>
+    <div class="verse">
+      <p>As someone who has survived <strong>four surgical operations</strong> as a kid 
+      and a latest one in 2019,</p>
+      <p>I find it very difficult to imagine<br>
+      how deeply I get hurt when I feel someone is trying to bully me.</p>
+      <p>Because for all I know, I am a strong person.</p>
+      <p>But then you realize,</p>
+      <p class="line">physical pain and emotional pain are different.</p>
+      <p class="line">And emotional traumas tend to have the upper hand.</p>
+      <p>So, 2019.</p>
+      <p>Sad its the only time i remember my surgical journey.<br>
+      Pretty sure the first four were done when i couldd barely speak as a kid.<br>
+      But 2019 was different. I was in my late teens, and i could speak and remember.</p>
+      <p>Even then, what seemed like the most painful year of a life, <br>
+      seemed smaller than the word <em>“your disfigured mouth”</em>,<br>
+      said <em>in my presence</em>.</p>
+    </div>
+  </section>
+
+  <!-- ============ epigraph Rumi ============ -->
+  <blockquote class="epigraph reveal">
+    <div class="q">“The wound is where the light enters you.”</div>
+    <div class="src">Rumi</div>
+  </blockquote>
+
+  <!-- ============ XI ============ -->
+  <section class="section reveal" id="xi">
+    <div class="section-label"><span class="num">XI</span><span>The light-hour question</span><span class="rule"></span></div>
+    <div class="verse">
+      <p>I found myself researching on <strong>cleft rhinoplasty</strong><br>
+      throughout the early hours of today.</p>
+      <p>The plans to have one <em>anytime soon</em>.</p>
+      <p>Then I stop to ask myself,</p>
+      <p class="line">why?</p>
+      <p class="line">Are you doing this for yourself?</p>
+      <p class="line">What of the stress you went through in 2019?</p>
+      <p class="line">Not being able to eat solid foods for two weeks.</p>
+      <p class="line">Not being able to smile. Not being able to laugh.</p>
+      <p class="line">Not allowed to eat anything but drink some yellowish juice pre-surgery</p>
+      <p class="line">because they wanted a stable body and blood system.</p>
+      <p>Will the doctors get it right this time, once and for all?<br>
+      Aren’t you causing too much pain to yourself ?</p>
+      <p>Then I get a reassuring feeling.</p>
+      <p>What if this one time brings you a little joy?</p>
+      <p class="line">A little more social booster?</p>
+      <p class="line">A little faith that you can be loved by someone wholeheartedly</p>
+      <p class="line">and not feel pitied?</p>
+      <p>They say beauty is pain.</p>
+      <p>Am I ready to bear the consequences of the surgery?<br>
+      And what would it be for?</p>
+      <p class="line">So a low life won’t get to mock me again?</p>
+      <p class="line"><em><strong>pfft...</strong></em></p>
+    </div>
+  </section>
+
+  <!-- ============ divider ============ -->
+  <div class="divider reveal"><i>✦ ✦ ✦</i></div>
+
+  <!-- ============ XII ============ -->
+  <section class="section reveal" id="xii">
+    <div class="section-label"><span class="num">XII</span><span>The question that rings in the ear</span><span class="rule"></span></div>
+    <div class="verse">
+      <p class="line">Should I go under the knife, or not?</p>
+      <p>This will ring in my ears when the final moments arrive<br>
+      as I make way to the surgical room.</p>
+      <p>This is the part of the story I cannot write from outside,<br>
+      the way I write the others.</p>
+      <p>Because the decision is not mine to hand to<em> anyone else</em> <br>
+      not to me,<br>
+      not to you,<br>
+      not to the internet.</p>
+      <p>It is mine and only mine.</p>
+      <p>I can sit with the question.<br>
+      I can give it a little more time.<br>
+      And I can ask myself, at the end of the day:</p>
+      <p class="line">what would it be for?</p>
+      <p class="line">…</p>
+      <p class="line">So a low life won’t get to mock me again?</p>
+      <p class="line">Or so that someone, someday,</p>
+      <p class="line">sees all of me </p>
+      <p class="line">the tall story of five surgeries,</p>
+      <p class="line">the small jokes, the real friends,</p>
+      <p class="line">the doubt that has followed every day </p>
+      <p class="line">and loves me wholeheartedly.</p>
+    </div>
+  </section>
+
+  <!-- ============ epigraph Tolkien ============ -->
+  <blockquote class="epigraph reveal">
+    <div class="q">“Not all those who wander are lost.”</div>
+    <div class="src">J.R.R. Tolkien</div>
+  </blockquote>
+
+  <!-- ============ CODA ============ -->
+  <div class="coda reveal">
+    <h3>A note before you close this</h3>
+    <p>Thank you for reading this narration.<br>
+    I hope it has been a good read for you.
+         <br>This page is a personal narration of how things have unfolded in my life as a cleft palate patient.
+         It is a narration of how i have been bullied and as whether i have been able to overcome the bullying and the trauma that came with it, you will be the best judge.</p>
+         <p>
+
+  
+      
+      <p>Everyone matters.  Everyone is a person with a story.</p>
+    </div>
+  </div>
+
+  <!-- ============ divider / coda end ============ -->
+  <div class="divider reveal"><i>✦</i></div>
+</main>
+
+<footer>
+  <div>A narration told from a personal perspective</div>
+  <div style="margin-top:.5rem"><span>✦</span></div>
+</footer>
+
+<script>
+  /* scroll progress */
+  const bar = document.getElementById('progress');
+  function updateProgress(){
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    bar.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  /* reveal on scroll */
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const els = document.querySelectorAll('.reveal');
+  if (reduced || !('IntersectionObserver' in window)) {
+    els.forEach(el => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+    els.forEach(el => io.observe(el));
+  }
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6f33265ea802c70',t:'MTc5ODE1Mjk2MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6f33265ea802c70',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
