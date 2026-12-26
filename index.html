@@ -2,13 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f4c2c2">
 <title>W’ano akyea — A POV Narration</title>
 <meta property="og:title" content="W’ano akyia — A POV Narration" />
 <meta property="og:description" content="A personal story of bullying, betrayal and the dorm that taught me where home lives. Read it slowly." />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="W’ano akyia" />
 <meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" as="image" href="preloader.png" fetchpriority="high">
 
 <style>
   :root{
@@ -298,12 +300,57 @@
   }
   footer span{color:var(--gold)}
 
+  /* ---------- preloader ---------- */
+  #preloader{
+    position:fixed;inset:0;z-index:200;overflow:hidden;
+    background:#f4c2c2; /* exact background of the artwork, so it fills any screen seamlessly */
+    display:flex;align-items:center;justify-content:center;
+    opacity:1;transition:opacity .4s ease;
+  }
+  #preloader.done{opacity:0;pointer-events:none}
+  #preloader img{
+    display:block;
+    /* fitted to the viewport itself (no fixed px cap, which left the
+       zoom short of the edges on ultrawide and 4K screens). The width
+       limit keeps the box at the artwork's exact 2000:1414 ratio on
+       every screen, so the zoom's focal point maps to the same spot
+       in the art on phones, tablets, foldables and TVs alike. */
+    width:100%;
+    width:min(100%,141.44vh);
+    width:min(100%,141.44dvh);
+    height:auto;
+    aspect-ratio:2000/1414;
+    flex:none;
+    /* dive toward the glitch cells at the figure's chest */
+    transform-origin:50% 64%;
+    image-rendering:auto;
+    will-change:transform;
+    /* fade and zoom are separate animations so the zoom is ONE
+       uninterrupted linear interpolation (a single keyframe pair,
+       constant rate). Easing between intermediate zoom keyframes
+       made it brake mid-zoom at each stop. */
+    animation:preloader-fade .6s ease-out both, preloader-zoom 5s linear both;
+  }
+  @keyframes preloader-fade{
+    from{opacity:0}
+    to{opacity:1}
+  }
+  @keyframes preloader-zoom{
+    from{transform:scale(1)}
+    /* close enough that the individual pixels become cells;
+       no transform here, so the zoom timeline above is untouched */
+    80%{image-rendering:pixelated}
+    to{transform:scale(4.8);image-rendering:pixelated}
+  }
+  body.is-loading{overflow:hidden}
+
   /* ---------- reveal on scroll ---------- */
   .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){
     .reveal{opacity:1;transform:none;transition:none}
     .scroll-cue::after{animation:none}
+    #preloader img{animation:none}
     html{scroll-behavior:auto}
   }
 
@@ -314,7 +361,36 @@
   }
 </style>
 </head>
-<body>
+<body class="is-loading">
+
+<!-- ============ PRELOADER (5s) ============ -->
+<div id="preloader" role="status" aria-label="Loading">
+  <img src="preloader.png" alt="" width="2000" height="1414" fetchpriority="high" decoding="sync">
+</div>
+<noscript><style>#preloader{display:none}body.is-loading{overflow:auto}</style></noscript>
+<script>
+  (function(){
+    var pre = document.getElementById('preloader');
+    if (!pre) { document.body.classList.remove('is-loading'); return; }
+    var finished = false;
+    function finish(){
+      if (finished) return;
+      finished = true;
+      document.body.classList.remove('is-loading');
+      pre.classList.add('done');
+      pre.setAttribute('aria-hidden','true');
+      setTimeout(function(){
+        if (pre.parentNode) pre.parentNode.removeChild(pre);
+      }, 450);
+    }
+    // 5 seconds in total: start fading at 4.6s so it has gone by 5s
+    setTimeout(finish, 4600);
+    // a tap/click skips straight to the story
+    pre.addEventListener('pointerdown', finish);
+    // failsafe: never trap the reader behind the artwork
+    setTimeout(finish, 6000);
+  })();
+</script>
 
 <div id="progress"></div>
 
