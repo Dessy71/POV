@@ -325,11 +325,14 @@
     transform-origin:50% 64%;
     image-rendering:auto;
     will-change:transform;
-    /* fade and zoom are separate animations so the zoom is ONE
+    /* timeline: the image sits perfectly still for the first 3s,
+       then zooms for the last 2s (fade-out overlaps its final .4s).
+       Fade and zoom are separate animations so the zoom is ONE
        uninterrupted linear interpolation (a single keyframe pair,
-       constant rate). Easing between intermediate zoom keyframes
-       made it brake mid-zoom at each stop. */
-    animation:preloader-fade .6s ease-out both, preloader-zoom 5s linear both;
+       constant rate) — easing between intermediate zoom keyframes
+       made an earlier version brake mid-zoom at each stop. The 3s
+       delay's backwards fill holds scale(1) until the zoom starts. */
+    animation:preloader-fade .6s ease-out both, preloader-zoom 2s linear 3s both;
   }
   @keyframes preloader-fade{
     from{opacity:0}
